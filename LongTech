@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LongTech - Pakar Repair & Jual Laptop Profesional</title>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #64748b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --accent: #f59e0b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center { text-align: center; }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--dark); }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section - Added Professional Background */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background: 
+                linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.8)),
+                url('https://images.unsplash.com/photo-1588702547919-26089e690ecc?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--dark);
+            letter-spacing: -2px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--primary), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--secondary);
+            margin-bottom: 32px;
+            max-width: 540px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-card {
+            background: var(--white);
+            padding: 12px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            transform: rotate(2deg);
+        }
+
+        .hero-image-inner {
+            aspect-ratio: 16/10;
+            background: #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: var(--white);
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 48px;
+        }
+
+        .brand-item { 
+            font-weight: 800; 
+            font-size: 18px; 
+            color: #cbd5e1; 
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+        
+        .brand-item:hover { color: var(--secondary); }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 0;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-img-wrapper {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 32px;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--primary);
+            opacity: 0;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -60px auto 20px;
+            position: relative;
+            z-index: 5;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 4px solid var(--white);
+        }
+
+        .service-card:hover .icon-box {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .service-card h3 { 
+            margin-bottom: 12px; 
+            font-size: 20px; 
+            font-weight: 700;
+        }
+
+        .service-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .service-card p { 
+            color: var(--secondary); 
+            font-size: 15px; 
+            line-height: 1.7;
+        }
+
+        /* USP Section */
+        .usp {
+            background: var(--dark);
+            color: var(--white);
+            border-radius: 40px;
+            margin: 0 20px;
+            padding: 80px 40px;
+        }
+
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .usp-item { 
+            display: flex; 
+            gap: 24px; 
+            padding: 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+        
+        .usp-item:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .usp-icon { 
+            color: var(--accent); 
+            flex-shrink: 0; 
+            background: rgba(245, 158, 11, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            height: fit-content;
+        }
+        .usp-text h4 { font-size: 20px; margin-bottom: 12px; font-weight: 700; }
+        .usp-text p { color: #94a3b8; font-size: 15px; line-height: 1.6; }
+
+        /* Testimonials */
+        .testimonials { background: var(--light); }
+        .testimonial-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        
+        .testimonial-card:hover { box-shadow: var(--shadow); }
+        
+        .stars { color: var(--accent); margin-bottom: 20px; font-size: 18px; }
+        
+        .testimonial-quote {
+            font-size: 16px;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq-list {
+            max-width: 800px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover { border-color: var(--primary); }
+
+        .faq-question {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--secondary);
+            font-size: 15px;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 24px 24px;
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-question { color: var(--primary); }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 100px 0 40px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .footer-logo { font-size: 28px; font-weight: 800; margin-bottom: 24px; color: var(--white); }
+        .footer-col h4 { margin-bottom: 24px; font-size: 18px; font-weight: 700; }
+        .footer-col p, .footer-col a { color: #94a3b8; text-decoration: none; font-size: 15px; margin-bottom: 12px; display: block; }
+        .footer-col a:hover { color: var(--primary); }
+
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-content h1 { font-size: 44px; }
+            .hero-content p { margin: 0 auto 32px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .usp { margin: 0; border-radius: 0; padding: 60px 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Long<span>Tech</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Servis</a></li>
+                <li><a href="#usp">Kelebihan</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="https://wa.me/60172094092?text=Nak%20servis%20laptop/komputer" target="_blank" class="btn btn-primary">WhatsApp Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">#1 Trusted Laptop Specialist</span>
+                <h1>Masalah Laptop? <br><span>Kami Selesaikan.</span></h1>
+                <p>LongTech pakar dalam membaiki skrin, motherboard, dan jualan laptop terpakai berkualiti. Servis pantas, harga telus, dan hasil dijamin puas hati.</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#services" class="btn btn-primary">Terokai Servis</a>
+                    <a href="https://wa.me/60172094092?text=Nak%20servis%20laptop/komputer" target="_blank" class="btn" style="background: var(--white); color: var(--dark); border: 1px solid var(--border);">Hubungi Juruteknik</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-card">
+                    <div class="hero-image-inner">
+                        <!-- Immej Juruteknik Membaiki Laptop -->
+                        <img src="https://images.unsplash.com/photo-1597733336794-12d05021d510?auto=format&fit=crop&w=800&q=80" alt="[Imej Juruteknik Membaiki Laptop]">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="container">
+            <div class="brand-grid">
+                <span class="brand-item">APPLE</span>
+                <span class="brand-item">DELL</span>
+                <span class="brand-item">HP</span>
+                <span class="brand-item">ASUS</span>
+                <span class="brand-item">LENOVO</span>
+                <span class="brand-item">ACER</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <span class="badge">Solusi Kami</span>
+                <h2 style="font-size: 40px; margin-bottom: 20px; font-weight: 800; letter-spacing: -1px;">Servis Yang Kami Tawarkan</h2>
+                <p style="color: var(--secondary); max-width: 600px; margin: 0 auto; font-size: 16px;">Sebut harga telus untuk kualiti pembaikan yang terbaik.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Tukar Skrin -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=600&q=80" alt="[Imej Skrin Laptop Pecah]">
+                    </div>
+                    <div class="service-content">
+                        <div class="icon-box"><i data-lucide="monitor"></i></div>
+                        <h3>Tukar Skrin (LCD)</h3>
+                        <span class="service-price">Bermula RM 200</span>
+                        <p>Skrin retak, bergaris atau gelap? Kami tukar dengan skrin berkualiti tinggi mengikut saiz dan model laptop anda.</p>
+                    </div>
+                </div>
+                <!-- Motherboard -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="[Imej Motherboard Laptop]">
+                    </div>
+                    <div class="service-content">
+                        <div class="icon-box"><i data-lucide="cpu"></i></div>
+                        <h3>Repair Motherboard</h3>
+                        <span class="service-price">RM 250</span>
+                        <p>Kerosakan litar, laptop tak boleh 'on' atau terkena air? Harga bergantung pada tahap masalah minor atau major.</p>
+                    </div>
+                </div>
+                <!-- Upgrade -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?auto=format&fit=crop&w=600&q=80" alt="[Imej Memori RAM Laptop]">
+                    </div>
+                    <div class="service-content">
+                        <div class="icon-box"><i data-lucide="zap"></i></div>
+                        <h3>Upgrade RAM & SSD</h3>
+                        <span class="service-price">Bermula RM 150</span>
+                        <p>Jadikan laptop anda 10x ganda lebih pantas dengan penambahan memori dan storan SSD yang berkualiti.</p>
+                    </div>
+                </div>
+                <!-- Jualan Laptop -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80" alt="[Imej Pelbagai Laptop]">
+                    </div>
+                    <div class="service-content">
+                        <div class="icon-box"><i data-lucide="shopping-cart"></i></div>
+                        <h3>Jualan Laptop</h3>
+                        <span class="service-price">Ikut Bajet Pelanggan</span>
+                        <p>Mencari laptop untuk kerja atau belajar? Kami menjual laptop baru dan refurbished berkualiti mengikut bajet anda.</p>
+                    </div>
+                </div>
+                <!-- Format -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1633419461186-7d40a38105ec?auto=format&fit=crop&w=600&q=80" alt="[Imej Pemasangan Windows]">
+                    </div>
+                    <div class="service-content">
+                        <div class="icon-box"><i data-lucide="settings-2"></i></div>
+                        <h3>Format Laptop/PC</h3>
+                        <span class="service-price">Bermula RM 50</span>
+                        <p>Pemasangan semula Windows dan perisian asas supaya sistem kembali stabil, selamat, dan sangat laju.</p>
+                    </div>
+                </div>
+                <!-- Cleaning -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544006659-f0b21f04cb1d?auto=format&fit=crop&w=600&q=80" alt="[Imej Mencuci Habuk Laptop]">
+                    </div>
+                    <div class="service-content">
+                        <div class="icon-box"><i data-lucide="wind"></i></div>
+                        <h3>Servis Cleaning</h3>
+                        <span class="service-price">Bermula RM 50</span>
+                        <p>Cuci habuk dalaman dan tukar thermal paste baru untuk mengelakkan laptop anda panas (overheating).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USP Section -->
+    <section id="usp" class="section-padding" style="padding-top: 0;">
+        <div class="usp">
+            <div class="container">
+                <div class="text-center">
+                    <h2 style="font-size: 36px; margin-bottom: 12px; font-weight: 800; letter-spacing: -1px;">Kenapa Pelanggan Pilih LongTech?</h2>
+                    <p style="color: #94a3b8;">Kami mementingkan kualiti dan kejujuran dalam setiap kerja.</p>
+                </div>
+                <div class="usp-grid">
+                    <div class="usp-item">
+                        <div class="usp-icon"><i data-lucide="clock" size="24"></i></div>
+                        <div class="usp-text">
+                            <h4>Servis Ekspres</h4>
+                            <p>Kebanyakan kerosakan minor boleh siap dalam masa 24 jam sahaja tanpa perlu menunggu lama.</p>
+                        </div>
+                    </div>
+                    <div class="usp-item">
+                        <div class="usp-icon"><i data-lucide="shield-check" size="24"></i></div>
+                        <div class="usp-text">
+                            <h4>Jaminan 6 Bulan</h4>
+                            <p>Kami beri waranti panjang untuk ketenangan minda anda selepas proses pembaikan selesai.</p>
+                        </div>
+                    </div>
+                    <div class="usp-item">
+                        <div class="usp-icon"><i data-lucide="banknote" size="24"></i></div>
+                        <div class="usp-text">
+                            <h4>Tiada Caj Tersembunyi</h4>
+                            <p>Diagnosis percuma dan sebut harga akan diberikan sebelum sebarang kerja pembaikan dimulakan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section-padding testimonials">
+        <div class="container">
+            <div class="text-center">
+                <span class="badge">Maklum Balas</span>
+                <h2 style="font-size: 36px; margin-bottom: 20px; font-weight: 800; letter-spacing: -1px;">Apa Kata Pelanggan Kami?</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-quote">"Servis laju! Laptop saya skrin pecah hantar pagi, petang dah siap. Harga pun sangat berpatutan berbanding kedai lain."</p>
+                    <div class="testimonial-author">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center;">AF</div>
+                        <span>Ahmad Firdaus</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-quote">"Terbaik LongTech. Upgrade SSD kat sini memang puas hati. Laptop lama jadi macam baru beli. Sangat recommended!"</p>
+                    <div class="testimonial-author">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center;">ST</div>
+                        <span>Sarah Tan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <span class="badge">Bantuan</span>
+                <h2 style="font-size: 36px; font-weight: 800; letter-spacing: -1px;">Soalan Lazim (FAQ)</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Berapa lama tempoh repair? <i data-lucide="plus" size="20"></i></div>
+                    <div class="faq-answer">Bergantung pada kerosakan. Tukar skrin/keyboard/format biasanya 1-3 jam. Masalah motherboard mungkin 3-5 hari bekerja mengikut kesukaran komponen.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Adakah diagnosis dikenakan caj? <i data-lucide="plus" size="20"></i></div>
+                    <div class="faq-answer">Tidak. Di LongTech, kami buat pemeriksaan secara PERCUMA. Kami hanya mula kerja selepas anda bersetuju dengan sebut harga yang diberikan.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Ada jual laptop baru ke? <i data-lucide="plus" size="20"></i></div>
+                    <div class="faq-answer">Ya, kami menjual laptop baru dan laptop refurbished berkualiti tinggi yang sesuai untuk semua jenis penggunaan mengikut bajet anda.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">Long<span>Tech</span></div>
+                    <p style="max-width: 320px;">Pakar pembaikan laptop anda sejak 2018. Kami komited memberikan hasil kerja yang berkualiti, cepat, dan boleh dipercayai oleh semua.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Pautan Pantas</h4>
+                    <a href="#services">Servis Kami</a>
+                    <a href="#usp">Kelebihan</a>
+                    <a href="#testimonials">Testimoni</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <p><i data-lucide="map-pin" size="14" style="margin-right: 8px;"></i> No 123, Jalan Teknologi, 43000 Kajang, Selangor.</p>
+                    <p><i data-lucide="phone" size="14" style="margin-right: 8px;"></i> Tel: +60 17-209 4092</p>
+                    <p><i data-lucide="mail" size="14" style="margin-right: 8px;"></i> Email: hello@longtech.com.my</p>
+                </div>
+            </div>
+            <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; font-size: 14px; color: #64748b;">
+                &copy; 2024 LongTech Solutions. Hak Cipta Terpelihara.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Start Lucide Icons on load
+        window.addEventListener('load', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        // FAQ Interactivity
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close other open FAQ items (optional)
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('.faq-question i').forEach(i => i.setAttribute('data-lucide', 'plus'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                    const icon = question.querySelector('i');
+                    if (icon) icon.setAttribute('data-lucide', 'minus');
+                }
+                
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
